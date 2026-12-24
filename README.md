@@ -23,6 +23,12 @@
 
 پنج مورد بعدی و معیار تکمیل هرکدام در [Roadmap](ROADMAP.md) آمده‌اند.
 
+## نسخهٔ ۴٫۹
+
+- در نمای تمام‌صفحه، مدل سه‌بعدی WebGL با پروفیل‌های هندسی ساخته‌شده در Blender و Higgsfield اجرا می‌شود. در صورت نبود WebGL، راهنمای دوبعدی نمایش داده می‌شود. نواحی قرمز تقریبی هستند.
+- ورود خودکار ۳۰روزه فقط برای دستگاه شخصی است. در این حالت کلید محلی در IndexedDB ذخیره می‌شود. هرکس که به این مرورگر دسترسی دارد می‌تواند حساب را باز کند. خروج صریح، ورود خودکار را متوقف می‌کند.
+- برای ورود و تغییر رمز با تأیید دستگاه، از پروفایل، کلید عبور را پیشاپیش فعال کن. به HTTPS و پشتیبانی WebAuthn PRF نیاز دارد. بعد از تغییر رمز یا صدور کلید بازیابی دوباره آن را فعال کن. این روش سوابق را به دستگاه دیگر منتقل نمی‌کند. فایل HTML، سایت و برنامهٔ نصب‌شده ممکن است فضای محلی جدا داشته باشند.
+
 ## اولین جلسه
 
 ۱. لینک برنامه را با اینترنت باز کن. در آیفون از منوی اشتراک‌گذاری Safari گزینهٔ **Add to Home Screen** را انتخاب کن. در اندروید از منوی Chrome گزینهٔ نصب یا افزودن به صفحهٔ اصلی را بزن. استفاده در مرورگر هم ممکن است.
@@ -61,3 +67,4 @@
 ## English
 
 Hamset is a Persian, RTL, offline-capable workout log. [Launch the app](https://mosish.github.io/Hamset-App/), open it online once, then test offline access. Profiles stay in browser storage. Save your recovery key and export a backup before switching devices. Recovery scores are estimates. See the [roadmap](ROADMAP.md) for planned features.
+

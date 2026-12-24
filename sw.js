@@ -1,4 +1,4 @@
-const prefix='hamset-app-shell-',cacheName=prefix+'4.8.0';
+const prefix='hamset-app-shell-',cacheName=prefix+'4.9.0';
 const url=path=>new URL(path,self.registration.scope).href;
 const shell=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(url);
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell))));
