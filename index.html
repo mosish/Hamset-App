@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101412"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هم‌ست">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#543df5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هم‌ست">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><title>هم‌ست | دفتر تمرین</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#202239;font:15px/1.85 Tahoma,Arial,sans-serif;--p:#5941cb;--b:#e0e2ed;--m:#62677f}
@@ -133,6 +133,38 @@ nav button{font-size:12px;min-height:55px;padding:6px 0;border-radius:16px}nav b
 @media(max-width:850px){header{backdrop-filter:none;-webkit-backdrop-filter:none}nav{position:fixed;inset:auto 0 0 0;z-index:9}.dashboard>div{min-width:0}.sessionBanner{background-size:100% 100%,auto 108%;background-position:center,left center}.days{gap:6px}.wrap{max-width:100%}.sessionBanner h1{font-size:24px}.nav button{font-size:12px}nav button{min-width:0;padding:5px 0}.sessionBanner{padding-inline:13px}.sessionBanner button{min-width:100px}}
 @media(max-width:850px){.welcome{min-height:235px;background-position:50% 12%}.welcome>div{max-width:100%}.welcome p{font-size:13px}}
 
+html{color-scheme:light;background:#f6f7fc}
+body{--p:#5038e2;--b:#e3e5f3;--m:#62677e;--wave:linear-gradient(125deg,#496fef,#573af7 80%);--shadow:0 6px 24px #30338b0d;background:#f6f7fc;color:#202239}
+header{background:var(--wave);color:white;border:0;box-shadow:0 4px 20px #4238ad20}
+.brand .logo,#users button{background:white;color:var(--p)}
+button,input,textarea,select,.welcomeBack button,.weekHead button{background-color:white;color:#282942;border-color:var(--b)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='12'%3E%3Cpath d='M2 3l5 5 5-5' fill='none' stroke='%235336ec' stroke-width='2'/%3E%3C/svg%3E")}
+button:hover,summary:hover,.soft,.num,.tip,.pills span,.avatar,.tag,.switch,.switch button{background:#eeedff;color:#4732c4}
+small,label,.muted,.directions,.tip small{color:var(--m)}
+.gate,.box,dialog,.zone,.stats div,.progressBox,.auto,.poster,.mini,.controls{background:white;color:#202239;border-color:#ebeaf6;box-shadow:var(--shadow)}
+.primary,button.primary:hover,.days button.on,.switch button.on,fieldset input:checked+span,.done,#toast{background:var(--wave);color:white;border-color:transparent;box-shadow:0 6px 15px #523bed30}
+.primary{border-radius:26px;font-weight:700}
+.days button{background:white;color:#343852;border-radius:14px;box-shadow:var(--shadow)}
+.days strong{display:block;font-size:23px;line-height:1.55}.days button.on *{color:white}
+.gate{border:0;box-shadow:0 18px 56px #25277b1a}.gate form{align-self:center}.gate h2,.stats strong,.auto h3,.phase,.mini b{color:var(--p)}
+.welcome,.sessionBanner{position:relative;isolation:isolate;background:#090914;color:white}
+.welcome:before,.sessionBanner:before{content:"";position:absolute;inset:0;background:var(--athlete) center 18%/cover no-repeat;filter:grayscale(1);z-index:-2}
+.welcome:after{content:"";position:absolute;inset:auto 0 0;height:41%;background:var(--wave);clip-path:polygon(0 7%,10% 12%,20% 15%,30% 16%,40% 15%,50% 12%,60% 8%,70% 5%,80% 4%,90% 5%,100% 9%,100% 100%,0 100%);z-index:-1}
+.welcome>div{text-shadow:none}.welcome small,.welcome p,.sessionBanner small,.hero small{color:#f2efff}
+.sessionBanner:before{background-position:left 25%;background-size:61% auto}
+.sessionBanner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#18174410,#0d0e23 64%);z-index:-1}
+.sessionBanner{padding-bottom:44px;border-radius:20px}.progressBox{margin:-28px 12px 20px;position:relative;border-radius:16px;box-shadow:0 8px 26px #25235a18}
+.dial{background:conic-gradient(#573af7 var(--pct),#ebeaff 0)}.dial b{background:white;color:var(--p)}
+.hero{background:var(--wave);border:none;color:white}.avatar{border-color:white}
+.routine details[open]{border-color:#9f95fc}.thumb,.stage,.demo,.track,.bar{background:#f1f2fc}.bar i{background:var(--wave)}
+.recovery{background:radial-gradient(ellipse at 70% 20%,#2c2953,#0d0d1b 80%);border-radius:20px}.recovery .zone{background:#21213b;color:white;border-color:#393958}.recovery small,.recovery .muted{color:#d8d9f9}.recovery .track{background:#454467}
+.red{color:#b43535}.plots text{fill:#494b68}.plots circle{fill:#533df2}.plots path{stroke:#d9ddf1}
+#rest{background:white;border:1px solid #e3e4f8;color:#222342;box-shadow:0 8px 36px #16133a36}#rest small{color:#525476}#rest button{background:#eeedff;color:#4430bd}#rest.ready{background:#e5fff2}
+#remain{display:inline-grid;place-items:center;width:68px;height:68px;border-radius:50%;font-size:17px;color:var(--p);background:radial-gradient(closest-side,white 84%,transparent 86%),conic-gradient(#5740fa var(--time),#e6e5fa 0)}
+nav{background:none;border:0;box-shadow:none}nav button{background:none;color:white}nav button.on,nav button:hover{background:white;color:var(--p)}
+@media(max-width:850px){nav{background:white;box-shadow:0 -4px 20px #39337d13}nav button{color:#686e88}nav button.on{background:#efedff;color:#5036ea}.welcome{min-height:320px;padding:14px 20px}.welcome:after{height:44%}.welcome:before{background-position:center 10%}.welcome p{margin:0}.sessionBanner:before{background-size:auto 110%;background-position:left center}.progressBox{margin-inline:6px}.gate form{padding:18px 22px}}
+@media(min-width:851px){.welcome{min-height:570px}.welcome:after{height:44%}.gate form{padding:32px}}
+@media(prefers-reduced-motion:no-preference){details[open]>.inside,dialog[open]{animation:rise .2s ease-out}@keyframes rise{from{opacity:.3;translate:0 6px}}}
 </style>
 <body>
 <div id="warning" role="alert"></div>
@@ -485,7 +517,7 @@ function tick(force=false){if(!account)return;
  el.innerHTML=`<div class="row"><div><b id="remain" role="timer" dir="ltr"></b> <bdi>${esc(profile().label)}</bdi> · ${sec?(c.end?'استراحت':'مکث'):'زمان استراحت تمام شد ✓'}</div>${btn(sec?'پایان':'بستن',"actionClock('stop')")}</div><div class="row"><small>${name(c.ex)}</small><div>${sec?btn('۱۵−','actionClock(-15)')+btn(c.end?'مکث':'ادامه',"actionClock('toggle')"):''}${btn('۱۵+','actionClock(15)')}</div></div>`;
  if(!sec&&!c.notified){c.notified=true;if(!c.end||Date.now()-c.end<120000)ring();persistClock()}if(!sec)toast('پایان استراحت · '+profile().label)
  }
- $('remain').textContent=[Math.floor(sec/60),sec%60].map(k=>String(k).padStart(2,'0').replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[+x])).join(':')
+ $('remain').style.setProperty('--time',Math.min(100,100*sec/Math.max(1,c.left))+'%'); $('remain').textContent=[Math.floor(sec/60),sec%60].map(k=>String(k).padStart(2,'0').replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[+x])).join(':')
 }
 
 
