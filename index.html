@@ -196,6 +196,28 @@ nav button,nav button.on,nav button:hover{border:none;box-shadow:none;background
 @media(max-width:850px){nav{inset:auto 10px max(10px,env(safe-area-inset-bottom));border-radius:40px;padding:6px;box-shadow:var(--rim),0 6px 26px #0007;border:1px solid #ffffff25;background:linear-gradient(125deg,#ffffff12,transparent 50%),#160e0fdb;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}nav button,nav button.on{border-radius:35px;font-size:11px}.welcome{min-height:300px}.sessionBanner:before{background-size:auto 110%;background-position:left center}.sessionBanner{min-height:226px}.sessionBanner h1{font-size:22px}.gate form{padding:14px 20px 24px}.gate form .primary{width:100%}}
 @media(max-width:370px){.progressBox{padding:9px}.dial{width:52px;height:52px}.progressBox small{font-size:11px}}
 @media(max-width:850px){header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#100a0a}nav{width:auto}}.welcome:before,.sessionBanner:before{filter:grayscale(.85) sepia(.5) saturate(1.7) contrast(1.06)}
+body:has(#arena[open]){overflow:hidden}
+#arena{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;max-width:none;margin:0;padding:env(safe-area-inset-top) 0 0;border:none;border-radius:0;background:radial-gradient(ellipse at 45% 36%,#514341,#1b1416 49%,#100709 72%);color:white;overflow:hidden}
+#arena[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.liveTop,#liveTime{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.liveTop{padding:9px 14px;text-align:center}.liveTop button{width:44px;font-size:21px;padding:0}
+#arena .poster,#arena .stage,#arena .mini,#arena .controls,#arena .demo{background:none;border:none;box-shadow:none;padding:0;margin:0}
+#arena .poster{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+#arena .stage{display:block;min-height:0;position:relative}
+#arena .stage>div:first-child,#arena .demo{height:100%;width:100%;border-radius:0}
+#arena .demo{filter:drop-shadow(0 10px 12px #0005)}
+#arena .phase,#arena .mini{position:absolute;top:3%;right:3%;background:#130b0d99;border:1px solid #fff2;border-radius:20px;padding:4px 12px;font-size:12px}
+#arena .mini{right:auto;left:2%;width:clamp(72px,20vw,130px);padding:5px;border-radius:14px;line-height:1.45;pointer-events:none}
+#arena .mini b{display:none}#arena .mini svg{max-height:12dvh}
+#arena .controls{width:min(94%,560px);margin:4px auto;gap:10px}#arena .controls input{background:none;border:none;box-shadow:none}#arena .controls select{width:98px}
+#deck,#liveInfo{background:linear-gradient(126deg,#ffffff13,#ffffff02),#35141bce;box-shadow:inset 0 1px #fff4,0 -10px 48px #0004;border:1px solid #fff2;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:12px 16px;border-radius:26px;width:min(96%,600px);margin:4px auto max(8px,env(safe-area-inset-bottom));max-height:45dvh;overflow:auto;overscroll-behavior:contain}
+#liveInfo{position:absolute;top:12%;inset-inline:0;z-index:5;max-height:75dvh;background-color:#211216fa}
+#liveTime{padding:5px 0;border-block:1px solid #fff2;margin-block:5px}
+#liveTime button{min-width:40px;padding:4px;margin:2px;min-height:40px}#liveTime .pause{background:#ffbb00;color:black}#liveTime .stop{background:#f1291f}
+#liveDigits{font-size:26px;font-variant-numeric:tabular-nums;font-weight:500}
+#deck .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#deck label,#deck small{font-size:12px}#deck input{text-align:center;padding:6px;background:#10070766}#deck summary{padding:3px 0;font-size:12px;min-height:24px}#deck .primary{margin:0}#deck .row{flex-wrap:nowrap}#deck .row button{padding:3px 10px;font-size:13px}
+@media(min-aspect-ratio:6/5){#arena[open]{grid-template-columns:1.4fr 1fr;grid-template-rows:auto minmax(0,1fr)}.liveTop{grid-column:span 2}#deck{align-self:center;max-height:76dvh}}
+@media(max-height:700px){#deck{padding:6px 12px}#arena .mini svg{display:none}#liveDigits{font-size:21px}}
 </style>
 <body>
 <div id="warning" role="alert"></div>
@@ -426,7 +448,7 @@ async function login(e,person=null){
  }catch{msg.textContent=person?'ساخت حساب انجام نشد؛ ذخیره‌سازی محلی را بررسی کن.':'نام کاربری یا رمز صحیح نیست، یا داده‌های محلی در دسترس نیستند.'}
  finally{button.disabled=false}
 }
-async function logout(){
+async function logout(){arena.close();
  if(!account)return;
  document.body.inert=true;await pending;document.body.inert=false;
  if(failed&&!confirm('تغییر ذخیره‌نشده داری. بدون ذخیره خارج می‌شوی؟'))return;
@@ -539,7 +561,7 @@ function actionClock(action){
  if(profile().clock)profile().clock.notified=false;persistClock();tick(true)
 }
 function persistClock(){nativeTimer();save()}
-function tick(force=false){if(!account)return;
+function tick(force=false){syncTime();if(!account)return;
  const el=$('rest'),c=profile().clock;
  if(!c){if(!el.hidden){el.hidden=true;el.innerHTML=''}return}
  let sec=remain(c),stamp=[u,c.end,c.left,sec>0,c.ex].join(',');
@@ -652,10 +674,42 @@ function adaptPanel(sessionPlan){
  <small>${locked?'انتخاب حرکت‌ها با اولین ست ثبت شد. تغییر برنامهٔ پایه برای جلسات بعدی است.':'فشار ۶۰٪ به بالا، حتی در عضلهٔ کمکی، باعث جایگزینی می‌شود. اگر حرکت مستقلی زیر ۳۰٪ پیدا نشود، آن بخش استراحت دارد.'}</small></section>`
 }
 function showMap(){popup('وضعیت فعلی بدن','<div id="mapBox">'+recovery()+'</div>')}
+const arena=document.createElement('dialog');
+arena.id='arena';arena.setAttribute('aria-label','اجرای تمام‌صفحهٔ حرکت');document.body.append(arena);
+arena.onclose=()=>{arena.innerHTML='';watchFilms()};
+function launchMove(i){
+ let r=selectedSession.items.find(x=>x[0]===i);if(!r)return;
+ arena.dataset.ex=i;
+ arena.innerHTML=`<div class="liveTop"><button onclick="arena.close()" aria-label="بازگشت">→</button><b>${name(i)}</b><button onclick="$('liveInfo').hidden=!$('liveInfo').hidden" aria-label="راهنمای اجرا">ⓘ</button></div>
+ <div id="liveInfo" hidden>${equipment[i].slice(2).map(x=>`<p>${esc(x)}</p>`).join('')}${btn('بازگشت به تمرین',"$('liveInfo').hidden=true")}</div>
+ ${poster(i)}
+ <section id="deck"><div id="liveStats"></div><div id="liveTime"></div><div id="liveForm"></div></section>`;
+ paintSet(i);if(!arena.open)arena.showModal();syncTime();watchFilms()
+}
+function paintSet(i){
+ const a=list(session(),i),[_,count,lo,hi]=selectedSession.items.find(x=>x[0]===i),prev=a.at(-1),next=selectedSession.items.find(([j,c])=>j>=0&&j!==i&&list(session(),j).length<c);
+ $('liveStats').innerHTML=`<div class="row"><b>${a.length>=count?'✓ تکمیل شد':'ست '+n(a.length+1)+' از '+n(count)}</b><small>${n(lo)} تا ${n(hi)} تکرار</small>${next?btn('حرکت بعد ‹','launchMove('+next[0]+')'):btn('پایان نما','arena.close()')}</div>${prev?`<small role="status">✓ ثبت شد · ${n(prev.kg)} کیلو × ${n(prev.reps)} تکرار</small>`:''}`;
+ $('liveForm').innerHTML=setForm(i,a.length+1,prev||sessions(logs().filter(x=>x.date<date&&x.ex===i))[0]?.at(-1)).replace('record(event','liveRecord(event').replace('<input name="note"','<details><summary>یادداشت</summary><input name="note"').replace('<button class="primary','</details><button class="primary');
+ $('deck').scrollTop=0
+}
+function liveRecord(e,i,id){
+ let before=logs().length;record(e,i,id);if(logs().length>before){paintSet(i);syncTime();watchFilms()}
+}
+function syncTime(){
+ if(!arena.open||!account)return;
+ let i=+arena.dataset.ex,c=profile().clock,sec=c?remain(c):selectedSession.items.find(x=>x[0]===i)[4],el=$('liveTime'),key=[i,c?.ex,!!c?.end,sec>0].join('/');
+ if(el.dataset.state!==key){
+ el.dataset.state=key;
+ el.innerHTML=`<b id="liveDigits" role="timer" dir="ltr"></b><small>${!c?'استراحت':!sec?'پایان استراحت':c.ex!==i?name(c.ex):c.end?'استراحت':'مکث'}</small><div>${c?(sec?btn(c.end?'Ⅱ':'▶',"actionClock('toggle')",'pause'):'')+btn('۱۵+', 'actionClock(15)')+btn('■',"actionClock('stop')",'stop'):btn('شروع تایمر',`restStart(${i},${sec});persistClock();tick(true)`)}</div>`;
+ el.querySelector('.pause')?.setAttribute('aria-label',c?.end?'مکث تایمر':'ادامه تایمر');el.querySelector('.stop')?.setAttribute('aria-label','پایان تایمر')
+ }
+ $('liveDigits').textContent=[Math.floor(sec/60),sec%60].map(k=>String(k).padStart(2,'0').replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[+x])).join(':')
+}
+
 function nextMove(){
  let target=selectedSession.items.find(([i,c])=>i>=0&&list(session(),i).length<c);
  if(!target)return;
- let el=$('ex'+target[0]);el.open=true;el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+ launchMove(target[0])
 }
 function avatar(){
  let p=profile();return p.photo?`<img class="avatar" alt="عکس پروفایل" src="${p.photo}">`:`<span class="avatar">${esc(Array.from(p.label)[0])}</span>`
@@ -692,7 +746,7 @@ function workout(){
 function exercise(r,j,a){
  let [i,count,lo,hi,rest]=r,b=list(a,i),ok=b.length>=count;
  return `<details class="box" id="ex${i}"><summary><svg class="thumb" viewBox="0 0 180 176" aria-hidden="true">${pose(i,.35)}</svg><div><b>${name(i)}</b><small class="counter">${ok?"تکمیل شد":n(b.length)+" از "+n(count)+" ست"} ${r[5]!==i?" · جایگزین":""}</small><br><small>${n(lo)} تا ${n(hi)} تکرار · ${n(rest)} ثانیه استراحت</small></div></summary>
- <div class="inside"><div class="row">${btn('تصویر و فرم حرکت',`showGuide(${i})`,'soft slim')}<small>حجم ${volume(b)} کیلو</small></div>
+ <div class="inside"><div class="row">${btn('اجرای تمام‌صفحه',`launchMove(${i})`,'primary slim')}${btn('تصویر و فرم حرکت',`showGuide(${i})`,'soft slim')}<small>حجم ${volume(b)} کیلو</small></div>
  <div class="row mt"><small>تایمر پس از ثبت ست خودکار شروع می‌شود.</small>${btn("شروع دستی · "+n(rest)+" ثانیه",`restStart(${i},${rest});if(profile().clock)profile().clock.notified=false;persistClock();tick(true)`)}</div><div class="tip">${advice(r)}</div>${b.map(setRow).join('')}${ok?'<b>ست‌های برنامه کامل شد.</b>':''}
  ${setForm(i,b.length+1,b.at(-1)||sessions(logs().filter(x=>x.date<date&&x.ex===i))[0]?.at(-1))}</div></details>`
 }
@@ -725,8 +779,17 @@ function editSet(id){let x=logs().find(x=>x.id===id);popup(name(x.ex),setForm(x.
 function removeSet(id){if(!confirm('این ست حذف شود؟'))return;let j=logs().findIndex(x=>x.id===id);if(j<0)return;let x=logs().splice(j,1)[0];save('ست حذف شد');refresh(x.ex)}
 // Hand-authored joint positions in a 180 × 176 diagram. Each pair is an independent pose.
 // Hand-authored joint positions in a 180 × 176 diagram. Each pair is an independent pose.
-function pose(i,b){
- const skin='#bf7356',ink='#232345',tee='#634ad9',metal='#858ba6',pad='#363956',lime='#9bdb54';
+function pose(i,b,live=false){
+ const activeParts=targets[i].split(' ');
+ function red(key,x,y,w,start=.2,end=.76){
+ if(!live||!key.split(' ').some(k=>activeParts.includes(k)))return '';
+ return '<g style="filter:drop-shadow(0 0 2px #f22419)">'+L(pick(x,y,start),pick(x,y,end),w,'#ff3026')+L(pick(x,y,start),pick(x,y,end),w*.29,'#ff9480')+'</g>'
+ }
+ const heat=(s,e,w)=>red('bi tr',s,e,8)+red('fore',e,w,6)+red('sh',s,e,11,0,.14);
+ const legs=(h,k,a)=>red('gl',h,k,13,0,.1)+red('quad ham inner side',h,k,12,.23,.77)+red('cal',k,a,8,.21,.65);
+ const upper=(s,h)=>red('ch back lat',s,h,15,.07,.32)+red('abs low',s,h,12,.41,.69);
+
+ const skin='#bf7356',ink=live?'#141418':'#232345',tee=live?'#777579':'#634ad9',metal='#a8a4a2',pad=live?'#242225':'#363956',lime=live?'#ff741b':'#9bdb54';
  let bg='',fg='',human='';
  const mix=(x,y,t=b)=>x*(1-t)+y*t;
  const pick=(x,y,t=b)=>Array.isArray(x)?x.map((v,j)=>pick(v,y[j],t)):mix(x,y,t);
@@ -752,12 +815,12 @@ function pose(i,b){
  let mid=[h[0]+dx*.28,h[1]+dy*.28];
  let leg=(K,A)=>L(h,K,16,ink)+L(K,A,10,skin)+L(h,[h[0]*.37+K[0]*.63,h[1]*.37+K[1]*.63],18,ink)+(i===6?L([A[0]+5,A[1]+6],[A[0]+5,A[1]-12],8,ink):i===30?L([A[0]+9,A[1]],[A[0]-3,A[1]-12],8,ink):soles(A,opts.foot??13,opts.toe||0));
  let arm=(E,W)=>L(s,E,10,skin)+L(E,W,8,skin)+L(s,[(s[0]+E[0])/2,(s[1]+E[1])/2],14,tee)+O(W,5,skin);
- human+=(opts.far?`<g opacity=".63">${leg(...opts.far)}</g>`:'')+leg(k,a)+L(h,mid,22,ink)+L(s,head,10,skin)+L(mid,s,23,tee)+O(head,10,skin)+O([head[0]+dx/d*4,head[1]+dy/d*4],8,ink)+arm(e,w)
+ human+=(opts.far?`<g opacity=".63">${leg(...opts.far)+legs(h,...opts.far)}</g>`:'')+leg(k,a)+L(h,mid,22,ink)+L(s,head,10,skin)+L(mid,s,23,tee)+O(head,10,skin)+O([head[0]+dx/d*4,head[1]+dy/d*4],8,ink)+upper(s,h)+legs(h,k,a)+arm(e,w)+heat(s,e,w)
  }
  function front(y,e,w,wide=20,seated=true){
  let s=[110,y],h=[100,y+48],k=[90+wide,seated?y+63:115],a=[90+wide,seated?y+94:154];
  if(i===36){k=[101,y+79];a=[104,y+91]}else if(seated)bg+=seat(71,y+60);
- human+=L([90,y],[90,y-11],10,skin)+O([90,y-20],11,skin)+L([82,y-26],[98,y-26],7,ink)+mirror(L(h,k,17,ink)+L(k,a,11,skin)+soles(a,8))+L([79,y+46],[101,y+46],19,ink)+`<path d="M68 ${y-4} Q90 ${y-10} 112 ${y-4} L104 ${y+40} H76Z" fill="${tee}"/>`+mirror(L(s,e,11,skin)+L(e,w,8,skin)+O(s,9,tee)+O(w,5,skin))
+ human+=L([90,y],[90,y-11],10,skin)+O([90,y-20],11,skin)+L([82,y-26],[98,y-26],7,ink)+mirror(L(h,k,17,ink)+L(k,a,11,skin)+soles(a,8))+L([79,y+46],[101,y+46],19,ink)+`<path d="M68 ${y-4} Q90 ${y-10} 112 ${y-4} L104 ${y+40} H76Z" fill="${tee}"/>`+mirror(L(s,e,11,skin)+L(e,w,8,skin)+O(s,9,tee)+O(w,5,skin))+mirror(heat(s,e,w)+legs(h,k,a)+upper([99,y],h))
  }
  let h=[63,107],s=[59,57],k=[105,110],a=[108,152],e=[64,84],w=[90,88];
  const chair=()=>seat(49,120)+L([46,108],[40,57],10,pad);
@@ -803,7 +866,7 @@ function pose(i,b){
  // overhead view of shoulders, forearms, hands
  let j=turn([111,106],[136,101],[111,79],closed),v=turn([111,106],[158,84],[94,53],closed);
  bg+=i===21?mirror(cable([171,140],v)):L([90,102],[90,i===15?69:147],28,pad)+mirror(L([157,138],v));
- human+=L([69,106],[111,106],25,tee)+mirror(L([111,106],j,11,skin)+L(j,v,8,skin)+O([111,106],9,tee)+O(v,6,ink))+O([90,101],13,ink);
+ human+=L([69,106],[111,106],25,tee)+mirror(L([111,106],j,11,skin)+L(j,v,8,skin)+O([111,106],9,tee)+O(v,6,ink))+O([90,101],13,ink)+mirror(heat([111,106],j,v)+red('ch back',[102,100],[102,111],9));
  return bg+human+`<text x="90" y="23" text-anchor="middle" fill="#505076" font-size="12">نمای بالا</text>`}
  case 14:
  w=turn([110,38],[125,89],[161,43]);front(38,turn([110,38],[120,63],[136,38]),w,16,false);return human+mirror(db(w));
@@ -865,7 +928,7 @@ function anatomy(values){
 }
 function poster(i){
  let hot=Object.fromEntries(targets[i].split(' ').map(g=>[g,95]));
- return `<div class="poster" data-i="${i}"><div class="stage"><div><svg class="demo" viewBox="0 0 180 176" role="img" aria-label="اجرای ${name(i)}">${pose(i,0)}</svg><div class="phase">شروع</div></div><div class="mini">${anatomy(hot)}<b>عضلات هدف</b><div>${equipment[i][2]}</div></div></div>
+ return `<div class="poster" data-i="${i}"><div class="stage"><div><svg class="demo" viewBox="0 0 180 176" role="img" aria-label="اجرای ${name(i)}">${pose(i,0,arena.open||arena.dataset.ex===String(i))}</svg><div class="phase">شروع</div></div><div class="mini">${anatomy(hot)}<b>عضلات هدف</b><div>${equipment[i][2]}</div></div></div>
  <div class="controls">${btn(matchMedia('(prefers-reduced-motion: reduce)').matches?'پخش':'مکث','toggleFilm(this)')}<input type="range" dir="ltr" min="0" max="100" step="1" value="0" aria-label="مرحله حرکت" oninput="scrub(this)"><select aria-label="سرعت پخش" onchange="this.closest('.poster').speed=Number(this.value)"><option value="1">عادی</option><option value="0.5">آهسته</option></select></div></div>`
 }
 const playing=new Set();
@@ -877,7 +940,7 @@ function frame(el){
  let t=el.pos,i=+el.dataset.i,phase=t<.07?'شروع':t<.42?'اجرا':t<.5?'مکث':'بازگشت';
  let v=t<.07?0:t<.42?(t-.07)/.35:t<.5?1:(1-t)/.5;
  if(i===38){v=t;phase='رکاب یکنواخت'}else v=(1-Math.cos(Math.PI*v))/2;
- el.querySelector('.demo').innerHTML=pose(i,v);
+ el.querySelector('.demo').innerHTML=pose(i,v,!!el.closest("#arena"));
  el.querySelector('.phase').textContent=phase;
  el.querySelector('input').value=t*100
 }
@@ -901,7 +964,7 @@ const observer=new IntersectionObserver(entries=>{
 });
 function watchFilms(){
  observer.disconnect();playing.clear();
- document.querySelectorAll('dialog[open] .poster,main details[open] .poster').forEach(el=>observer.observe(el))
+ document.querySelectorAll(arena.open?'#arena .poster':'dialog[open] .poster,main details[open] .poster').forEach(el=>observer.observe(el))
 }
 document.addEventListener('toggle',watchFilms,true);
 $('modal').addEventListener('close',watchFilms);
