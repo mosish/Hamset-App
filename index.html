@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#543df5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هم‌ست">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100909"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هم‌ست">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><title>هم‌ست | دفتر تمرین</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#202239;font:15px/1.85 Tahoma,Arial,sans-serif;--p:#5941cb;--b:#e0e2ed;--m:#62677f}
@@ -165,6 +165,37 @@ nav{background:none;border:0;box-shadow:none}nav button{background:none;color:wh
 @media(max-width:850px){nav{background:white;box-shadow:0 -4px 20px #39337d13}nav button{color:#686e88}nav button.on{background:#efedff;color:#5036ea}.welcome{min-height:320px;padding:14px 20px}.welcome:after{height:44%}.welcome:before{background-position:center 10%}.welcome p{margin:0}.sessionBanner:before{background-size:auto 110%;background-position:left center}.progressBox{margin-inline:6px}.gate form{padding:18px 22px}}
 @media(min-width:851px){.welcome{min-height:570px}.welcome:after{height:44%}.gate form{padding:32px}}
 @media(prefers-reduced-motion:no-preference){details[open]>.inside,dialog[open]{animation:rise .2s ease-out}@keyframes rise{from{opacity:.3;translate:0 6px}}}
+html{background:#0d0808;color-scheme:dark}
+body{--m:#cfbfbb;--b:#ffffff23;--p:#ff8a45;--wave:linear-gradient(145deg,#ff9944,#ff6300 60%,#ff5005);--glass:linear-gradient(122deg,#ffffff12,#ffffff03 46%,#ff68200c),#211314c9;--rim:inset 0 1px 0 #ffffff35,inset 1px 0 #ffffff0f,inset 0 -1px #0006,0 8px 26px #0002;--metal:linear-gradient(135deg,#fff,#a89e99 27%,#fff 42%,#c9bfb9 53%,#908784 65%,#fdfaf7 90%);background:radial-gradient(ellipse at 87% 45%,#53180c66,transparent 58%),linear-gradient(105deg,#080606,#180c0e 50%,#0b0707 85%) fixed;color:#faf8f7}
+header{background:#0e0808c9;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px #ffffff0c}
+.brand .logo{color:#211715;background:var(--metal);border-radius:50%}
+.gate,.box,dialog,.zone,.stats div,.progressBox,.auto,.poster,.mini,.controls,.days button,.tip,.hero,.recovery,.recovery .zone,#rest{background:var(--glass);color:white;box-shadow:var(--rim);border:1px solid #ffffff17}
+dialog,#rest{background-color:#201516f7}.gate{background-color:#170e0e}.box,.stats div,.days button,.progressBox{border-radius:20px}
+button,input,textarea,select,.welcomeBack button,.weekHead button,#users button,.switch,.switch button,.soft,.avatar,.num,.pills span,.tag,#rest button,fieldset span{background-color:#ffffff0b;background-image:none;color:#fff;border:1px solid #ffffff29;box-shadow:inset 0 1px #fff1}
+button,.soft,#users button,.welcomeBack button,.weekHead button{border-radius:30px}
+input,textarea,select,option{background:#150e0f;color:white}select{appearance:auto;padding-left:8px}
+button:hover,summary:hover{background:#ffffff16;color:white}
+.primary,button.primary:hover,.days button.on,.switch button.on,fieldset input:checked+span,.done,#toast{background:var(--wave);color:#230e03;border:0;box-shadow:inset 0 1px 1px #ffddae,0 4px 18px #ff550021;font-weight:bold}
+.days button.on *{color:#230e03}.days button.on{border-radius:18px}
+.gate h2,.auto h3,.stats strong,.phase,.mini b,.dial b,.routine summary .counter{color:#fff}.tip small,#rest small,.hero small,.sessionBanner small,.sessionBanner p,.welcome small,.welcome p{color:#ddcfcb}
+.welcome:before,.sessionBanner:before{filter:saturate(.89) contrast(1.05)}
+.welcome:after{clip-path:none;height:100%;background:linear-gradient(0deg,#180e0f 0%,#180e0fce 21%,transparent 62%)}
+.welcome small,.sessionBanner small{border-radius:25px;padding:4px 11px;background:#1f131485;border:1px solid #fff3;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.welcome h1,.sessionBanner h1{font-weight:600;margin-top:12px}
+.sessionBanner{background:#170d0e;border:1px solid #fff2;border-radius:26px;min-height:255px;padding-bottom:65px}
+.sessionBanner:before{background-size:70% auto;background-position:left 19%}
+.sessionBanner:after{background:linear-gradient(0deg,#351414,transparent 48%),linear-gradient(90deg,transparent 12%,#19090955 40%,#180d0e 70%)}
+.sessionBanner button.primary{display:inline-flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;background:#fff1;color:white;box-shadow:var(--rim);border:1px solid #fff2}
+.sessionBanner button.primary:after{content:"↖";display:grid;place-items:center;background:var(--wave);width:36px;height:36px;border-radius:50%;font:24px Arial;color:white}
+.progressBox{margin-top:-49px;background:linear-gradient(118deg,#ffffff19,#fff0 50%),#321719b8;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.dial{background:conic-gradient(#ff720f var(--pct),#ffffff26 0);padding:4px}.dial b{background:#251617}.progressBox>div:last-child{border-right:1px solid #fff2;padding-right:5%}
+.routine details[open]{border-color:#ff8b4266}.thumb,.demo{background:#e2d9d3}.stage{background:#231718}.directions{color:#d8cbc7}.track,.bar{background:#ffffff20}.red{color:#ff997e}
+.plots text{fill:#dfd3cf}.plots path{stroke:#fff2}.plots circle{fill:#ff7818;stroke:#fff;stroke-width:1.6}.plots polyline{stroke:#ff7115;stroke-width:2.6}
+#remain{background:radial-gradient(closest-side,#221514 83%,transparent 86%),conic-gradient(#ff720f var(--time),#fff2 0);color:white}#rest.ready{background:#48271a}
+nav button,nav button.on,nav button:hover{border:none;box-shadow:none;background:none;color:#cabdbb}nav button.on{color:white;background:#ffffff13;box-shadow:var(--rim)}nav button.on svg{color:#ff7519}
+@media(max-width:850px){nav{inset:auto 10px max(10px,env(safe-area-inset-bottom));border-radius:40px;padding:6px;box-shadow:var(--rim),0 6px 26px #0007;border:1px solid #ffffff25;background:linear-gradient(125deg,#ffffff12,transparent 50%),#160e0fdb;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}nav button,nav button.on{border-radius:35px;font-size:11px}.welcome{min-height:300px}.sessionBanner:before{background-size:auto 110%;background-position:left center}.sessionBanner{min-height:226px}.sessionBanner h1{font-size:22px}.gate form{padding:14px 20px 24px}.gate form .primary{width:100%}}
+@media(max-width:370px){.progressBox{padding:9px}.dial{width:52px;height:52px}.progressBox small{font-size:11px}}
+@media(max-width:850px){header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#100a0a}nav{width:auto}}.welcome:before,.sessionBanner:before{filter:grayscale(.85) sepia(.5) saturate(1.7) contrast(1.06)}
 </style>
 <body>
 <div id="warning" role="alert"></div>
@@ -924,7 +955,7 @@ function drawChart(){
  let i=chartEx,a=list(logs(),i),b=sessions(a).reverse(),ass=pct(i)===-1;
  if(!a.length){$('chart').innerHTML='<p class="mt">هنوز ستی برای این حرکت ثبت نکرده‌ای.</p>';return}
  let weights=b.map(s=>Math.max(...s.map(x=>ass?load(x):x.kg))),hi=Math.max(1,...weights),pts=weights.map((v,k)=>[weights.length===1?260:55+420*k/(weights.length-1),170-140*v/hi]);
- $('chart').innerHTML=`<p class="mt">بیشترین ${ass?'بار مؤثر':unit(i)} در هر جلسه (کیلو) · حجم کل ${volume(a)} کیلو</p><svg class="plots" viewBox="0 0 510 205" dir="ltr" role="img" aria-label="روند بیشترین وزنه، از چپ به راست">${[0,.5,1].map(t=>`<path d="M50 ${170-140*t}H485" stroke="#dddcec"/><text x="4" y="${176-140*t}" fill="#565677">${n(hi*t)}</text>`).join('')}<polyline points="${pts.join(' ')}" fill="none" stroke="#6445dc" stroke-width="4"/>${pts.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="5" fill="#6041d2"><title>${fmt(b[k][0].date)} · ${n(weights[k])}</title></circle>`).join('')}<text x="50" y="198">اولین</text><text x="438" y="198">آخرین</text></svg>${b.map((s,k)=>`<div class="row line"><span>${fmt(s[0].date)} · ${named(s[0])}</span><b>${n(weights[k])} کیلو</b><small>حجم ${volume(s)}</small></div>`).reverse().join('')}`
+ $('chart').innerHTML=`<p class="mt">بیشترین ${ass?'بار مؤثر':unit(i)} در هر جلسه (کیلو) · حجم کل ${volume(a)} کیلو</p><svg class="plots" viewBox="0 0 510 205" dir="ltr" role="img" aria-label="روند بیشترین وزنه، از چپ به راست">${[0,.5,1].map(t=>`<path d="M50 ${170-140*t}H485" stroke="#dddcec"/><text x="4" y="${176-140*t}" fill="#565677">${n(hi*t)}</text>`).join('')}<defs><linearGradient id="ember" x2="0" y2="1"><stop stop-color="#ff6700" stop-opacity=".72"/><stop offset="1" stop-color="#ff6700" stop-opacity=".03"/></linearGradient></defs>${pts.map(([x,y])=>`<rect x="${x-4}" y="${y}" width="8" height="${170-y}" fill="url(#ember)" />`).join("")}<polyline points="${pts.join(' ')}" fill="none" stroke="#6445dc" stroke-width="4"/>${pts.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="5" fill="#6041d2"><title>${fmt(b[k][0].date)} · ${n(weights[k])}</title></circle>`).join('')}<text x="50" y="198">اولین</text><text x="438" y="198">آخرین</text></svg>${b.map((s,k)=>`<div class="row line"><span>${fmt(s[0].date)} · ${named(s[0])}</span><b>${n(weights[k])} کیلو</b><small>حجم ${volume(s)}</small></div>`).reverse().join('')}`
 }
 function settings(){return area()+`<div class="box"><h3>رمز و بازیابی حساب</h3><p>${account.rescue?'کلید بازیابی فعال است.':'برای بازیابی رمز در آینده، اکنون کلید بساز و در جای امن نگه دار.'}</p><div class="row mt">${btn('تغییر رمز',"passwordPanel('change')",'soft')}${btn('ساخت کلید بازیابی',"passwordPanel('key')",'primary')}</div></div><div class="box"><h3>پشتیبان شخصی رمزگذاری‌شده</h3><p>خروجی فقط برای حساب فعال است. رمز زمان تهیهٔ پشتیبان برای بازیابی لازم است. اطلاعات نسخهٔ قدیمی فقط از فایل JSON وارد می‌شود. پیش از پاک‌کردن داده‌ها، جابه‌جایی فایل یا تغییر مرورگر خروجی بگیر. حالت خصوصی برای نگهداری سوابق مناسب نیست.</p><div class="row mt">${btn('خروجی JSON','backup()','primary')}${btn('بازیابی JSON',"$('importer').click()",'soft')}</div><input hidden type="file" id="importer" accept=".json,application/json" onchange="restore(this)"></div>
  <div class="box"><h3>راهنمای کوتاه</h3><p>شروع ${fmt(start)}. روزهای انتخابی خودت را در ویرایش پروفایل تنظیم کن. در روزهای بدون برنامه، استراحت یا پیاده‌روی سبک داشته باش. هر تاریخ و نوع تمرین یک جلسه می‌سازد. تغییر روز برنامه، تاریخ متناظر همان هفته را انتخاب می‌کند.</p><p>${safety}</p><p>${volumeNote}</p><p>این برنامه برای بزرگسالان سالم با فرض آشنایی کم با تمرین نوشته شده است. در صورت محدودیت پزشکی یا آسیب، پیش از شروع برنامه را با متخصص هماهنگ کن.</p></div>
